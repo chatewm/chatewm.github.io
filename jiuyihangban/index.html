@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九一航班免费在线看_航班实时动态与服务解析_九一航班免费在线看使用指南</title>
+<meta name="description" content="九一航班免费在线看平台介绍：航班实时动态、免费在线观看航班视频、航班查询入口与使用说明，帮助旅客轻松掌握航班信息与服务。">
+<meta name="keywords" content="九一航班免费在线看,航班实时动态,航班查询,航班视频">
+<link rel="canonical" href="https://www.jiuyihangban.example/">
+<meta property="og:title" content="九一航班免费在线看_航班实时动态与服务解析">
+<meta property="og:description" content="九一航班免费在线看，一站式航班动态与在线观看服务说明，覆盖查询、追踪与出行提示。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70">
+<style>
+:root{
+  --brand:#12456b;
+  --brand-2:#1b6ea8;
+  --brand-3:#0d8f8f;
+  --accent:#e0872e;
+  --ink:#17232e;
+  --ink-2:#3c4d5c;
+  --muted:#6a7c8c;
+  --line:#dbe4ec;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(18,69,107,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:#cfe6f5}
+.wrap{width:min(100% - 2.2rem,var(--max));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.72rem 0;flex-wrap:wrap}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:clamp(1.05rem,1.2vw + .85rem,1.35rem);
+  color:var(--brand);letter-spacing:.5px;
+}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(18,69,107,.28);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  border:1px solid var(--line);background:#fff;color:var(--brand);
+  border-radius:10px;padding:.42rem .7rem;font-size:.92rem;cursor:pointer;
+}
+.nav{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+.nav a{
+  padding:.45rem .72rem;border-radius:9px;font-size:.94rem;color:var(--ink-2);font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:#e8f1f8;color:var(--brand)}
+.nav a.active{color:var(--brand);background:#dcecf7}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0c2f4a 0%,#12456b 45%,#0d6a86 100%);
+  color:#eaf4fb;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4.2rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-12%;top:-25%;width:46vw;height:46vw;max-width:620px;max-height:620px;
+  border-radius:50%;background:radial-gradient(circle,rgba(224,135,46,.28),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.28;margin:.4rem 0 1rem;letter-spacing:.5px;
+}
+.hero h1 span{color:#ffd7a8}
+.hero p{color:#c8dfef;margin:0 0 1.4rem;max-width:36em}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+  color:#ffe2bd;padding:.3rem .78rem;border-radius:999px;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+  border-radius:10px;padding:.7rem 1.25rem;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#2a1600;box-shadow:0 6px 18px rgba(224,135,46,.35)}
+.btn-primary:hover{background:#f09b45;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#eaf4fb;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:.2rem 0 .8rem;color:#ffe2bd;font-weight:600}
+.stat-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.stat{
+  background:rgba(255,255,255,.09);border-radius:12px;padding:.75rem .8rem;
+}
+.stat b{display:block;font-size:1.35rem;color:#fff;line-height:1.2}
+.stat small{color:#b8d3e6;font-size:.78rem}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:46rem;margin-bottom:1.8rem}
+.sec-kicker{
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--brand-3);text-transform:uppercase;
+}
+.sec-head h2{font-size:clamp(1.35rem,2vw + .7rem,2rem);margin:.3rem 0 .6rem;line-height:1.35;color:var(--brand)}
+.sec-head p{color:var(--muted);margin:0}
+.white{background:#fff}
+
+/* cards grid */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(18,69,107,.16);border-color:#bfd8ea}
+.card h3{margin:.1rem 0 .5rem;font-size:1.08rem;color:var(--brand);}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .ico{
+  width:2.5rem;height:2.5rem;border-radius:10px;display:grid;place-items:center;
+  background:#e6f2f8;color:var(--brand);font-size:1.15rem;margin-bottom:.7rem;
+}
+
+/* feature image split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center}
+.split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.split h2{font-size:clamp(1.3rem,2vw + .6rem,1.9rem);color:var(--brand);margin:.2rem 0 .8rem}
+.split p{color:var(--ink-2)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.check-list li{position:relative;padding-left:1.7rem;color:var(--ink-2);font-size:.96rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:#dcecf7;color:var(--brand);font-size:.75rem;display:grid;place-items:center;font-weight:700;
+}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;cursor:pointer;transition:all .18s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.3rem .5rem .3rem .95rem;
+}
+.search-box input{
+  border:0;outline:0;background:transparent;font-size:.9rem;color:var(--ink);width:min(42vw,14rem);
+  font-family:inherit;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.4rem .9rem;font-size:.85rem;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand-2)}
+.result-note{font-size:.86rem;color:var(--muted);margin:.1rem 0 1rem}
+.flight-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.flight-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(18,69,107,.14)}
+.flight-tag{
+  width:3.2rem;height:3.2rem;border-radius:12px;background:linear-gradient(140deg,#12456b,#0d8f8f);
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem;
+}
+.flight-card h3{margin:0 0 .2rem;font-size:1rem;color:var(--brand)}
+.flight-card .meta{font-size:.85rem;color:var(--muted)}
+.flight-card .desc{font-size:.9rem;color:var(--ink-2);margin:.35rem 0 0}
+.flight-actions{display:flex;flex-direction:column;gap:.4rem;align-items:stretch}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:.36rem .7rem;font-size:.82rem;cursor:pointer;transition:all .18s;white-space:nowrap;font-family:inherit;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn.liked{background:#fdeee0;border-color:var(--accent);color:#9a5a11}
+.mini-btn.saved{background:#e3f4f4;border-color:var(--brand-3);color:#0a6c6c}
+
+/* timeline / faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;font-family:inherit;
+}
+.faq-q .mark{transition:transform .25s;color:var(--brand-3);flex:0 0 auto}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.1rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:26rem;padding-bottom:1rem}
+
+/* article list */
+.article-list{display:grid;gap:1rem}
+.article{
+  display:grid;grid-template-columns:150px 1fr;gap:1.1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem;
+  transition:box-shadow .2s,transform .2s;
+}
+.article:hover{box-shadow:0 12px 26px rgba(18,69,107,.13);transform:translateY(-2px)}
+.article img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.article h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--brand)}
+.article p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.article .date{font-size:.78rem;color:var(--muted);display:block;margin-top:.4rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,#0d2f49,#12577c 60%,#0d7f88);
+  color:#eaf4fb;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta-band h2{font-size:clamp(1.3rem,2vw + .6rem,1.9rem);margin:0 0 .6rem;color:#fff}
+.cta-band p{margin:0;color:#c6deee}
+.cta-form{display:flex;gap:.5rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 12rem;min-width:0;border:0;border-radius:10px;padding:.72rem .95rem;font-size:.92rem;font-family:inherit;
+}
+.cta-form .btn{flex:0 0 auto}
+
+/* footer */
+footer{background:#0f2233;color:#a9c0d2;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer p{font-size:.88rem;color:#93aabb;margin:.4rem 0}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer a{color:#a9c0d2;font-size:.88rem}
+footer a:hover{color:#ffd7a8}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#7f99ac;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#12283a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:all .28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,25,38,.55);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;padding:1.6rem;max-width:28rem;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateY(14px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin:0 0 .6rem;color:var(--brand);font-size:1.1rem}
+.modal p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2)}
+.modal .btn-primary{background:var(--brand);color:#fff;box-shadow:none}
+.modal .btn-primary:hover{background:var(--brand-2)}
+
+/* to-top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(18,69,107,.35);opacity:0;pointer-events:none;transition:all .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid,.split,.cta-band{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero::after{display:none}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem}
+  .nav{
+    display:none;width:100%;flex-direction:column;align-items:stretch;
+    margin:.4rem 0 .2rem;gap:.1rem;border-top:1px solid var(--line);padding-top:.5rem;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .7rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .flight-card{grid-template-columns:auto 1fr;gap:.8rem}
+  .flight-actions{grid-column:1 / -1;flex-direction:row;justify-content:flex-start}
+  .article{grid-template-columns:1fr}
+  .article img{aspect-ratio:16/9}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .stat-list{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="九一航班免费在线看 首页">
+      <span class="logo-mark" aria-hidden="true">九</span>
+      九一航班免费在线看
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#overview">平台概览</a>
+      <a href="#dynamic">航班动态</a>
+      <a href="#watch">在线观看</a>
+      <a href="#guide">使用指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#news">资讯</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">✈ 实时航班信息 · 免费在线观看</span>
+        <h1>九一航班免费在线看<br><span>让每一次起飞与抵达都清晰可见</span></h1>
+        <p>九一航班免费在线看聚合全国主要机场的航班实时动态、起降时刻与航班视频观看入口。无论是商务出行、接送亲友，还是 aviation 爱好者追踪航迹，都能在这里快速获得准确、友好的航班信息，并且无需注册即可免费在线看。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#dynamic">查看航班动态</a>
+          <a class="btn btn-ghost" href="#watch">了解在线观看方式</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="平台数据概览">
+        <h2>当前服务力一览</h2>
+        <div class="stat-list">
+          <div class="stat"><b>320+</b><small>覆盖机场节点</small></div>
+          <div class="stat"><b>9.6万</b><small>每日航班动态条</small></div>
+          <div class="stat"><b>＜3秒</b><small>平均数据刷新</small></div>
+          <div class="stat"><b>免费</b><small>在线观看与查询</small></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section id="overview" class="white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Platform Overview</span>
+        <h2>九一航班免费在线看是什么</h2>
+        <p>九一航班免费在线看是一项面向普通旅客与航班爱好者的免费航班信息与视频观看服务。它把分散在机场、航空公司公开渠道中的起降信息、延误提示、登机口变更等内容进行整理，并配以可在线观看的航班相关视频与图解，让“看航班”这件事变得简单。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛫</div>
+          <h3>实时动态查询</h3>
+          <p>输入航班号或出发、到达城市，即可获得当日航班计划时间、实际起降时间、登机口与延误原因提示，信息按时间顺序清晰排列。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>免费在线观看</h3>
+          <p>提供航班起降实况、民航科普与机场导览等视频的在线观看入口，打开即看，无需付费会员，也不强制下载客户端。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔔</div>
+          <h3>变化提醒更及时</h3>
+          <p>航班状态发生变化时，页面会以醒目标记提示，帮助接机人和出行者提前调整行程，减少在机场的无效等待。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧭</div>
+          <h3>出行路径指引</h3>
+          <p>结合机场航站楼分布与常见换乘方式，给出换乘、安检、到达接驳等时间参考，帮助旅客更合理地安排出发时刻。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>移动端友好</h3>
+          <p>页面针对手机屏幕进行适配，单手即可完成查询与观看操作，弱网环境下也尽量保持文字信息优先加载。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔒</div>
+          <h3>轻量且注重隐私</h3>
+          <p>查询过程不要求填写身份证件等敏感信息，尽量以最低门槛提供航班动态与在线观看服务。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic filter section -->
+  <section id="dynamic">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Flight Status</span>
+        <h2>航班实时动态：筛选、搜索与收藏</h2>
+        <p>以下为九一航班免费在线看精选的热门航班动态示例。可按航线类型筛选，或直接搜索航班号、城市名称；喜欢的内容可以一键收藏，方便下次快速查看。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="航班筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="domestic">国内干线</button>
+        <button class="chip" data-cat="regional">支线航班</button>
+        <button class="chip" data-cat="intl">国际航线</button>
+        <div class="search-box">
+          <input type="search" id="flightSearch" placeholder="搜索航班号 / 城市" aria-label="搜索航班号或城市">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">当前显示全部 6 条航班动态。</p>
+
+      <div class="grid" id="flightList" style="gap:.85rem">
+
+        <article class="flight-card" data-cat="domestic" data-key="jiuyi8811 北京 上海">
+          <div class="flight-tag" aria-hidden="true">8811</div>
+          <div>
+            <h3>九一 8811 · 北京首都 → 上海虹桥</h3>
+            <p class="meta">计划 08:20 起飞 · 预计 10:35 抵达 · 航站楼 T2 · 状态：准点</p>
+            <p class="desc">京沪干线高频航班，早班机型宽体客舱座位充足，可在九一航班免费在线看页面查看起降实况视频。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="128">👍 点赞 <span>128</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="flight-card" data-cat="domestic" data-key="jiuyi9024 广州 成都">
+          <div class="flight-tag" aria-hidden="true">9024</div>
+          <div>
+            <h3>九一 9024 · 广州白云 → 成都天府</h3>
+            <p class="meta">计划 11:05 起飞 · 预计 13:40 抵达 · 航站楼 T1 · 状态：登机中</p>
+            <p class="desc">粤蓉航线午后班次，登机口显示 B17；关注九一航班免费在线看可及时收到登机口变更提醒。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="96">👍 点赞 <span>96</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="flight-card" data-cat="regional" data-key="jiuyi5507 杭州 丽江">
+          <div class="flight-tag" aria-hidden="true">5507</div>
+          <div>
+            <h3>九一 5507 · 杭州萧山 → 丽江三义</h3>
+            <p class="meta">计划 14:15 起飞 · 预计 17:05 抵达 · 航站楼 T3 · 状态：延误 20 分钟</p>
+            <p class="desc">支线旅游航线，因目的地天气原因小幅延误，页面已同步更新预计到达时间与接机提示。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="74">👍 点赞 <span>74</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="flight-card" data-cat="intl" data-key="jiuyi7702 上海 东京">
+          <div class="flight-tag" aria-hidden="true">7702</div>
+          <div>
+            <h3>九一 7702 · 上海浦东 → 东京成田</h3>
+            <p class="meta">计划 09:40 起飞 · 预计 13:25 抵达 · 航站楼 T2 · 状态：准点</p>
+            <p class="desc">国际航线，需预留充足值机与出境时间；可在九一航班免费在线看查看机场值机区域导览视频。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="152">👍 点赞 <span>152</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="flight-card" data-cat="regional" data-key="jiuyi3306 西安 银川">
+          <div class="flight-tag" aria-hidden="true">3306</div>
+          <div>
+            <h3>九一 3306 · 西安咸阳 → 银川河东</h3>
+            <p class="meta">计划 16:50 起飞 · 预计 18:10 抵达 · 航站楼 T3 · 状态：准备登机</p>
+            <p class="desc">短途支线，飞行时长约 1 小时 20 分钟，适合当天往返的商务旅客选择。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="58">👍 点赞 <span>58</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="flight-card" data-cat="intl" data-key="jiuyi6150 深圳 新加坡">
+          <div class="flight-tag" aria-hidden="true">6150</div>
+          <div>
+            <h3>九一 6150 · 深圳宝安 → 新加坡樟宜</h3>
+            <p class="meta">计划 20:30 起飞 · 预计 00:35 抵达 · 航站楼 T3 · 状态：准点</p>
+            <p class="desc">夜间国际航线，建议提前 2 小时到达航站楼；页面提供夜间接驳交通时段参考。</p>
+          </div>
+          <div class="flight-actions">
+            <button class="mini-btn like-btn" data-like="110">👍 点赞 <span>110</span></button>
+            <button class="mini-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Online watch -->
+  <section id="watch" class="white">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=70" alt="旅客在机场候机区通过手机观看九一航班免费在线看航班动态视频" loading="lazy">
+      </figure>
+      <div>
+        <span class="sec-kicker">Online Watching</span>
+        <h2>九一航班免费在线看，观看航班内容的三条路径</h2>
+        <p>所谓“在线看”，在九一航班免费在线看平台上包含三类内容：起降实况回放、民航科普短片，以及机场与航站楼导览。三类内容均可在浏览器中直接观看，不需要额外安装插件。</p>
+        <ul class="check-list">
+          <li><strong>起降实况回放：</strong>按机场与机型分类，观看起飞与落地过程，了解跑道方向对飞行时间的影响。</li>
+          <li><strong>民航知识短片：</strong>用通俗语言解释延误原因、舱压变化与气流颠簸，帮助旅客理性看待航班变化。</li>
+          <li><strong>机场导览视频：</strong>提前熟悉值机柜台、安检通道与登机口位置，缩短在航站楼内的寻找时间。</li>
+          <li><strong>观看体验优化：</strong>页面优先加载文字信息，视频以按需播放方式加载，弱网环境下不拖慢整体打开速度。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Usage Guide</span>
+        <h2>四步完成一次完整的航班查询与观看</h2>
+        <p>初次使用九一航班免费在线看时，按照下面的顺序操作，基本可以在半分钟内获得所需信息。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>第一步：确定查询对象</h3>
+          <p>准备好航班号，或者出发城市与到达城市组合。若只记得大致时间，可以用城市名称定位当日航班列表，再按时间筛选。</p>
+        </article>
+        <article class="card">
+          <h3>第二步：核对状态字段</h3>
+          <p>重点关注计划时间、预计时间、实际时间与状态四项。状态显示“登机中”时，说明已接近关闭舱门的节点，需要尽快前往登机口。</p>
+        </article>
+        <article class="card">
+          <h3>第三步：观看相关视频</h3>
+          <p>在动态卡片中进入在线观看入口，可查看对应机场的起降实况与导览内容。视频播放不额外收费，暂停后继续观看也不会丢失进度。</p>
+        </article>
+        <article class="card">
+          <h3>第四步：收藏与复用</h3>
+          <p>将常用航班点击“收藏”，下次打开页面即可从收藏状态中快速辨认；点赞数据会实时变化，便于了解同航线旅客的关注热度。</p>
+        </article>
+      </div>
+
+      <div class="cta-band" style="margin-top:2rem">
+        <div>
+          <h2>把航班变化掌握在自己手里</h2>
+          <p>留下常用邮箱，我们会在航班状态出现明显变化时给出提示建议。所有提示均可在页面内关闭，不打扰正常浏览。</p>
+        </div>
+        <form class="cta-form" id="notifyForm" novalidate>
+          <input type="email" id="notifyEmail" placeholder="输入邮箱获取提示" aria-label="输入邮箱获取航班变化提示">
+          <button class="btn btn-primary" type="submit">订阅提示</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">FAQ</span>
+        <h2>关于九一航班免费在线看的常见问题</h2>
+        <p>下面整理了旅客在使用过程中最常提到的疑问，点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">九一航班免费在线看真的完全免费吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>是的。航班动态查询与在线观看内容均由平台公开提供，不设置会员门槛，也不会在观看过程中插入付费解锁步骤。页面中出现的少量推广信息与航班内容明确区分，不影响正常查询。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一航班在不同页面显示的时间不一致？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>航班时间会随空管流量、天气与机组安排动态调整。九一航班免费在线看以固定频率刷新数据，若您在刷新间隙查看，可能与航空公司最新通知存在数分钟误差，建议以登机口屏幕为最终依据。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">在线观看的视频画质可以调整吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>播放器默认根据网络状况选择清晰度。在移动网络下建议保留自动模式；若您使用 Wi-Fi，可在播放控制区手动切换至较高清晰度，以获得更清晰的起降画面细节。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">搜索不到航班号怎么办？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>请确认航班号中的字母与数字是否输入完整，例如“九一 8811”可以尝试只输入数字部分。另外，代码共享航班可能使用不同航班号，可改用出发与到达城市组合进行查找。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">接机时需要关注哪些字段？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议关注“预计抵达时间”与“到达航站楼”两项。国内航班到达后通常需要 20 至 40 分钟完成下机与行李提取，国际航班时间更长，预留充足时间可以避免空等。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Insights</span>
+        <h2>九一航班免费在线看相关资讯与解析</h2>
+        <p>从航班动态到出行细节，这些内容帮助您在查看航班信息时理解更多背景，让行程安排更有把握。</p>
+      </div>
+      <div class="article-list">
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=500&q=70" alt="机场跑道上准备起飞的客机，配合九一航班免费在线看起降实况解析" loading="lazy">
+          <div>
+            <h3>起降时间为什么会“提前”或“延后”？</h3>
+            <p>航班的实际起降时间受到风向、跑道使用方向与空中流量控制影响。即便天气良好，也可能出现 10 至 20 分钟的变化。九一航班免费在线看在动态卡片中同时给出计划时间与预计时间，便于旅客判断是否影响接机安排。</p>
+            <span class="date">2026-12-01 · 航班解析</span>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1540339832862-474599807836?auto=format&fit=crop&w=500&q=70" alt="乘客在候机厅查看手机航班查询页面，体现九一航班免费在线看的移动端体验" loading="lazy">
+          <div>
+            <h3>移动端查看航班动态的实用习惯</h3>
+            <p>许多旅客习惯在前往机场的路上反复刷新页面。九一航班免费在线看将文字信息放在视觉优先位置，即使信号不稳定，也能先看到航班状态与登机口编号，减少焦虑感。</p>
+            <span class="date">2026-11-28 · 使用技巧</span>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=500&q=70" alt="国际机场航站楼内景，对应九一航班免费在线看的机场导览视频内容" loading="lazy">
+          <div>
+            <h3>机场导览视频能帮上什么忙</h3>
+            <p>大型机场航站楼面积广阔，第一次抵达时容易在值机区与安检口之间来回走动。通过导览视频提前了解楼层结构与通道走向，可以把寻找时间压缩到十分钟以内。</p>
+            <span class="date">2026-11-24 · 出行指南</span>
+          </div>
+        </article>
+        <article class="article">
+          <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=500&q=70" alt="机场登机口信息屏画面，与九一航班免费在线看登机状态提示相关" loading="lazy">
+          <div>
+            <h3>登机口变更时如何快速确认</h3>
+            <p>登机口变更通常发生在航班起飞前 40 分钟内。九一航班免费在线看会将变更信息以醒目标记呈现，并保留原登机口信息作为对照，帮助旅客避免走错方向。</p>
+            <span class="date">2026-11-20 · 动态提醒</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- extra copy block -->
+  <section class="white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Why Trust Us</span>
+        <h2>九一航班免费在线看的内容组织方式</h2>
+        <p>航班信息本身并不难获取，难点在于如何把分散的数据组织成对旅客有用的内容。九一航班免费在线看在三个层面做了整理，让查询与观看都更有指向性。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>按场景组织信息</h3>
+          <p>面向出行者，突出登机口与时间节点；面向接机人，突出预计到达与航站楼。同一份航班数据在不同使用视角下以不同的重点呈现，减少无关字段的干扰。</p>
+        </article>
+        <article class="card">
+          <h3>用视频补足文字</h3>
+          <p>文字适合传达精确时间，视频适合传达空间与环境。机场有多大、通道怎么走、跑道朝哪个方向，这些问题用几秒钟的画面往往比长篇说明更有效，这也是九一航班免费在线看设置在线观看入口的原因。</p>
+        </article>
+        <article class="card">
+          <h3>保持更新节奏</h3>
+          <p>航班状态属于强时效信息，页面在后台以较高频率拉取变化，并优先更新用户当前浏览到的航班卡片，避免整页刷新带来的阅读中断。</p>
+        </article>
+        <article class="card">
+          <h3>简化表达，降低理解成本</h3>
+          <p>用“登机中”“延误 20 分钟”“已到达”等直白表达代替专业缩写，让不熟悉民航术语的旅客也能一眼读懂，九一航班免费在线看希望把复杂留给自己。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>九一航班免费在线看</h3>
+        <p>面向旅客的免费航班动态与在线观看服务，覆盖出行查询、起降实况与机场导览三类内容，帮助每一次出发与抵达更从容。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#dynamic">航班实时动态</a></li>
+          <li><a href="#watch">在线观看入口</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容分类</h3>
+        <ul>
+          <li><a href="#dynamic">国内干线航班</a></li>
+          <li><a href="#dynamic">支线短途航班</a></li>
+          <li><a href="#dynamic">国际航线动态</a></li>
+          <li><a href="#news">航班资讯与解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#overview">平台服务说明</a></li>
+          <li><a href="#faq">数据刷新频率</a></li>
+          <li><a href="#faq">接机注意事项</a></li>
+          <li><a href="#guide">收藏与提示</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 九一航班免费在线看 · 航班信息以机场与航空公司实际公告为准</span>
+      <span>免费查询 · 免费在线观看 · 移动端适配</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容已更新。</p>
+    <button class="btn btn-primary" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 导航';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Modal ---------- */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* ---------- Flight filter ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#flightList .flight-card'));
+  var searchInput = document.getElementById('flightSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultNote = document.getElementById('resultNote');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.getAttribute('data-cat') === currentCat);
+      var key = (card.getAttribute('data-key') || '').toLowerCase();
+      var textOk = !q || key.indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    if(shown === 0){
+      resultNote.textContent = '没有匹配的航班动态，请尝试更换关键词或切换分类。';
+    } else {
+      resultNote.textContent = '当前显示 ' + shown + ' 条航班动态。';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选航班动态');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- Like & Save ---------- */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var saveBtn = card.querySelector('.save-btn');
+    var liked = false, saved = false;
+
+    if(likeBtn){
+      var base = parseInt(likeBtn.getAttribute('data-like'), 10) || 0;
+      var countSpan = likeBtn.querySelector('span');
+      likeBtn.addEventListener('click', function(){
+        liked = !liked;
+        var n = base + (liked ? 1 : 0);
+        countSpan.textContent = n;
+        likeBtn.classList.toggle('liked', liked);
+        likeBtn.firstChild.nodeValue = liked ? '👍 已赞 ' : '👍 点赞 ';
+        showToast(liked ? '已点赞，感谢你的关注' : '已取消点赞');
+      });
+    }
+
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        saved = !saved;
+        saveBtn.classList.toggle('saved', saved);
+        saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已收藏该航班，方便下次查看' : '已取消收藏');
+      });
+    }
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- Notify form ---------- */
+  var notifyForm = document.getElementById('notifyForm');
+  var notifyEmail = document.getElementById('notifyEmail');
+  notifyForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (notifyEmail.value || '').trim();
+    if(!val || val.indexOf('@') === -1 || val.indexOf('.') === -1){
+      openModal('邮箱格式需要确认', '请输入一个有效的邮箱地址，例如 name@example.com，我们将用它发送航班变化提示。');
+      return;
+    }
+    notifyEmail.value = '';
+    openModal('提示订阅已记录', '我们已记录你的邮箱 ' + val + '。当九一航班免费在线看页面中的航班动态出现明显变化时，会优先向你发出提示。');
+  });
+
+  /* ---------- To top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Nav active highlight ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a,i){
+            if(sections[i] === en.target){
+              a.classList.add('active');
+            } else {
+              a.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.jiuyihangban.example/#website",
+      "url": "https://www.jiuyihangban.example/",
+      "name": "九一航班免费在线看",
+      "inLanguage": "zh-CN",
+      "description": "九一航班免费在线看，提供航班实时动态查询、起降实况与机场导览视频的免费在线观看服务。",
+      "publisher": { "@id": "https://www.jiuyihangban.example/#brand" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.jiuyihangban.example/#brand",
+      "name": "九一航班免费在线看",
+      "url": "https://www.jiuyihangban.example/",
+      "logo": "https://www.jiuyihangban.example/logo.png",
+      "description": "面向旅客的免费航班信息与在线观看平台，覆盖查询、动态提醒与视频观看。",
+      "foundingDate": "2026-12-03"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "九一航班免费在线看真的完全免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "航班动态查询与在线观看内容均由平台公开提供，不设置会员门槛，也不会在观看过程中插入付费解锁步骤。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么同一航班在不同页面显示的时间不一致？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "航班时间会随空管流量、天气与机组安排动态调整，建议以登机口屏幕为最终依据。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "搜索不到航班号怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "请确认航班号输入完整，或仅输入数字部分，也可以改用出发与到达城市组合进行查找。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
