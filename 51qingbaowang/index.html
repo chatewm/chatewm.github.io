@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51情报网网页版_情报资讯查询入口_情报分析平台网页版</title>
+<meta name="description" content="51情报网网页版是面向商业决策与市场研究的情报分析平台网页端，提供情报资讯查询、行业情报追踪、情报报告解读与在线检索工具。">
+<meta name="keywords" content="51情报网网页版,情报资讯,行业情报,商业情报分析,情报查询入口">
+<meta name="author" content="51情报网网页版">
+<meta property="og:title" content="51情报网网页版_情报资讯查询入口_情报分析平台网页版">
+<meta property="og:description" content="51情报网网页版提供情报资讯查询、行业情报追踪与情报分析工具，网页打开即可使用，无需安装客户端。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.example.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4e8c'/><text x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'>51</text></svg>">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-2:#2f6db5;
+  --brand-soft:#e8f0fa;
+  --accent:#e0932b;
+  --accent-soft:#fdf3e2;
+  --ink:#1b2430;
+  --ink-2:#4a5666;
+  --ink-3:#7a889b;
+  --line:#dfe6ef;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,36,48,.08);
+  --shadow-hover:0 14px 38px rgba(27,36,48,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-2)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+button{font-family:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 顶部信息条 ---------- */
+.topbar{
+  background:linear-gradient(90deg,#16376a,#1f4e8c 55%,#28609f);
+  color:#dbe7f7;
+  font-size:.82rem;
+  padding:.5rem 0;
+}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;justify-content:space-between}
+.topbar strong{color:#fff;letter-spacing:.02em}
+.topbar .tb-right{display:flex;gap:1.2rem;flex-wrap:wrap}
+.topbar a{color:#cfe0f5}
+.topbar a:hover{color:#fff}
+
+/* ---------- 导航 ---------- */
+header.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:clamp(1.05rem,1.5vw,1.3rem);
+  color:var(--brand);letter-spacing:.01em;white-space:nowrap;
+}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,78,140,.35);
+}
+.logo small{display:block;font-size:.62rem;color:var(--ink-3);font-weight:500;letter-spacing:.14em}
+.nav-links{
+  display:flex;gap:.2rem;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;
+}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:8px;color:var(--ink-2);
+  font-size:.94rem;font-weight:500;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand)}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand);font-weight:600;border-radius:10px;padding:.45rem .8rem;cursor:pointer;
+  align-items:center;gap:.4rem;
+}
+.nav-toggle:hover{background:#dbe7f7}
+
+/* ---------- 英雄区 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(47,109,181,.28),transparent 60%),
+    linear-gradient(160deg,#16376a 0%,#1f4e8c 48%,#2c5e9d 100%);
+  color:#eaf1fa;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.5;pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+  color:#d8e6f8;border-radius:999px;padding:.28rem .85rem;font-size:.8rem;letter-spacing:.04em;
+}
+.eyebrow i{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{
+  font-size:clamp(1.75rem,3.4vw,2.85rem);line-height:1.28;margin:.9rem 0 .8rem;
+  font-weight:800;letter-spacing:-.01em;color:#fff;
+}
+.hero h1 em{font-style:normal;color:#ffd79a}
+.hero p.lede{color:#c7d8ee;font-size:clamp(.98rem,1.15vw,1.08rem);margin:0 0 1.6rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:10px;
+  padding:.72rem 1.35rem;font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#2a1a02;box-shadow:0 8px 22px rgba(224,147,43,.34)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,147,43,.46);color:#221400}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eaf1fa;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.16)}
+.hero-stats div span{display:block;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:800;color:#fff;line-height:1.2}
+.hero-stats div small{color:#a9c1de;font-size:.8rem;letter-spacing:.03em}
+
+.hero-card{
+  background:rgba(255,255,255,.98);color:var(--ink);border-radius:18px;
+  padding:clamp(1.1rem,2.2vw,1.6rem);box-shadow:0 24px 60px rgba(6,20,42,.4);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .9rem;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.hero-card h2::before{content:"";width:.32rem;height:1.05rem;border-radius:3px;background:var(--accent)}
+.search-box{display:flex;gap:.55rem;margin-bottom:.9rem}
+.search-box input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:.62rem .8rem;
+  font-size:.92rem;color:var(--ink);background:#fbfdff;
+}
+.search-box input::placeholder{color:var(--ink-3)}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:10px;padding:.62rem 1.1rem;
+  font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-2)}
+.quick-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.quick-tags button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.24rem .72rem;font-size:.78rem;cursor:pointer;transition:all .18s;
+}
+.quick-tags button:hover,.quick-tags button.on{background:var(--brand-soft);border-color:#b9d0ee;color:var(--brand)}
+.search-hint{font-size:.78rem;color:var(--ink-3);margin:.6rem 0 0;min-height:1.2em}
+
+/* ---------- 通用板块 ---------- */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.sec-head{max-width:62ch;margin-bottom:clamp(1.4rem,2.6vw,2.2rem)}
+.sec-head .kicker{
+  color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;
+}
+.sec-head .kicker::after{content:"";flex:1;height:1px;background:var(--line);max-width:120px}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.95rem);margin:0 0 .7rem;line-height:1.35;font-weight:800}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff}
+
+/* ---------- 能力网格 ---------- */
+.grid{display:grid;gap:clamp(1rem,2vw,1.6rem)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2vw,1.5rem);box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c6d8ee}
+.card h3{font-size:1.06rem;margin:.2rem 0 .5rem;display:flex;align-items:center;gap:.55rem}
+.card h3 .ico{
+  width:2rem;height:2rem;border-radius:9px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-size:.95rem;flex:none;
+}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card .meta{margin-top:.9rem;font-size:.78rem;color:var(--ink-3);display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ---------- 资讯列表 + 筛选 ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;align-items:center}
+.filter-bar button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.85rem;cursor:pointer;transition:all .18s;font-weight:500;
+}
+.filter-bar button:hover{border-color:#b9d0ee;color:var(--brand)}
+.filter-bar button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(31,78,140,.28)}
+.filter-bar .count{margin-left:auto;font-size:.82rem;color:var(--ink-3)}
+.news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.news{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s;
+}
+.news:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.news .thumb{position:relative;aspect-ratio:16/9;background:var(--brand-soft);overflow:hidden}
+.news .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.news:hover .thumb img{transform:scale(1.05)}
+.news .tagline{
+  position:absolute;left:.75rem;top:.75rem;background:rgba(20,54,106,.86);color:#eaf1fa;
+  font-size:.74rem;padding:.18rem .6rem;border-radius:6px;letter-spacing:.04em;
+}
+.news .body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.news h3{font-size:1.04rem;margin:0 0 .5rem;line-height:1.45}
+.news h3 a{color:var(--ink)}
+.news h3 a:hover{color:var(--brand)}
+.news p{color:var(--ink-2);font-size:.9rem;margin:0 0 .9rem;flex:1}
+.news .foot{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.news .foot .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3)}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:8px;
+  padding:.24rem .6rem;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;
+  transition:all .18s;
+}
+.act:hover{border-color:#b9d0ee;color:var(--brand);background:var(--brand-soft)}
+.act.liked{background:#fdecef;border-color:#f3bcc6;color:#c02a45}
+.act.saved{background:var(--accent-soft);border-color:#f0d3a4;color:#a06602}
+.news .foot .act:last-child{margin-left:auto}
+
+/* ---------- 分析栏目 ---------- */
+.analysis{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.analysis .prose p{color:var(--ink-2);margin:0 0 1rem}
+.analysis .prose p:first-of-type{color:var(--ink);font-weight:500}
+.pull{
+  border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;
+  padding:1rem 1.2rem;color:#5a4418;font-size:.94rem;margin:1.2rem 0;
+}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.4rem 1.4rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{
+  content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;
+  background:var(--brand);border:2px solid #fff;box-shadow:0 0 0 2px var(--brand-soft);
+}
+.timeline time{display:block;font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.04em}
+.timeline strong{display:block;font-size:.98rem;margin:.1rem 0 .2rem}
+.timeline span{color:var(--ink-2);font-size:.88rem}
+
+/* ---------- 数据统计 ---------- */
+.stat-band{
+  background:linear-gradient(120deg,#16376a,#23508e 60%,#2f6db5);
+  color:#e8f0fb;border-radius:20px;padding:clamp(1.6rem,3.4vw,2.8rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;box-shadow:0 20px 50px rgba(20,48,95,.28);
+}
+.stat-band .s{text-align:center}
+.stat-band .s b{display:block;font-size:clamp(1.5rem,3vw,2.2rem);color:#fff;line-height:1.2;font-weight:800}
+.stat-band .s small{color:#a9c1de;font-size:.83rem;letter-spacing:.03em}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.8rem;max-width:900px}
+details.qa{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 1.1rem;
+  box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s;
+}
+details.qa[open]{border-color:#b9d0ee;box-shadow:var(--shadow-hover)}
+details.qa summary{
+  cursor:pointer;padding:.95rem 0;font-weight:600;font-size:.97rem;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--ink);
+}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{
+  content:"+";font-size:1.15rem;color:var(--brand);font-weight:700;transition:transform .2s;flex:none;
+}
+details.qa[open] summary::after{content:"–"}
+details.qa .ans{padding:0 0 1rem;color:var(--ink-2);font-size:.92rem}
+
+/* ---------- 订阅 / CTA ---------- */
+.cta{
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(1.6rem,3.4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.4rem,3vw,2.4rem);align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{font-size:clamp(1.3rem,2.2vw,1.75rem);margin:0 0 .6rem}
+.cta p{color:var(--ink-2);margin:0 0 1.1rem}
+.sub-form{display:flex;gap:.55rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;font-size:.92rem;background:#fbfdff;
+}
+.sub-form button{border:none;background:var(--brand);color:#fff;border-radius:10px;padding:.7rem 1.3rem;font-weight:700;cursor:pointer;transition:background .2s}
+.sub-form button:hover{background:var(--brand-2)}
+.form-msg{font-size:.82rem;color:#2c7a4b;margin:.7rem 0 0;min-height:1.2em}
+.cta .panel{background:var(--brand-soft);border-radius:14px;padding:1.2rem 1.3rem}
+.cta .panel ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem}
+.cta .panel li{margin-bottom:.4rem}
+
+/* ---------- 页脚 ---------- */
+footer.site-footer{background:#132a4d;color:#a9bfdc;padding:clamp(2rem,4vw,3rem) 0 1.4rem;font-size:.88rem}
+footer.site-footer a{color:#c3d6ee}
+footer.site-footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid h3{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.foot-grid ul{list-style:none;padding:0;margin:0}
+.foot-grid li{margin-bottom:.42rem}
+.foot-grid p{margin:0 0 .8rem;line-height:1.7}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-size:.8rem;color:#8fa7c6;
+}
+.foot-logo{color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+
+/* ---------- 悬浮工具 ---------- */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:80;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:0 10px 26px rgba(31,78,140,.42);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--brand-2)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:.68rem 1.15rem;border-radius:10px;font-size:.86rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:all .25s;z-index:120;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .analysis{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .stat-band{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    display:none;flex-direction:column;width:100%;margin:0;padding:.4rem 0 .8rem;gap:.15rem;
+    border-top:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .nav{padding:.6rem 0;flex-wrap:wrap}
+  .nav-links a{padding:.62rem .8rem}
+  .grid-3,.grid-2,.news-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem 1.6rem}
+  .topbar .tb-right{display:none}
+  .filter-bar .count{margin-left:0;width:100%}
+  section{padding:2rem 0}
+}
+@media (max-width:480px){
+  .grid-4{grid-template-columns:1fr}
+  .stat-band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>51情报网网页版</strong> · 网页端实时情报查询与行业情报分析平台</span>
+    <div class="tb-right">
+      <span>更新：2026年12月3日</span>
+      <a href="#news">今日情报</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="51情报网网页版 首页">
+      <span class="logo-mark">51</span>
+      <span>51情报网网页版<small>INTELLIGENCE WEB</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top" class="active">首页</a></li>
+      <li><a href="#capability">平台能力</a></li>
+      <li><a href="#news">情报资讯</a></li>
+      <li><a href="#analysis">深度解析</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#subscribe">订阅情报</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><i></i>网页即用 · 无需安装 · 实时同步</span>
+          <h1 id="heroTitle">51情报网网页版：把分散的<em>情报资讯</em>整理成可用的商业判断</h1>
+          <p class="lede">在浏览器中打开即可完成情报检索、行业情报追踪与情报报告查阅。51情报网网页版面向市场研究、投资分析与采购决策团队，用统一入口汇聚分散信源，减少反复切换工具的损耗。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#news">查看今日情报 →</a>
+            <a class="btn btn-ghost" href="#capability">了解平台能力</a>
+          </div>
+          <div class="hero-stats">
+            <div><span>12,600+</span><small>在库情报条目</small></div>
+            <div><span>68</span><small>覆盖行业板块</small></div>
+            <div><span>24h</span><small>情报更新周期</small></div>
+            <div><span>99.9%</span><small>网页端可用率</small></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="情报快速检索">
+          <h2>情报快速检索</h2>
+          <div class="search-box">
+            <label class="sr-only" for="kw">输入关键词检索情报</label>
+            <input id="kw" type="search" placeholder="输入关键词，如：新能源、芯片、供应链" autocomplete="off">
+            <button id="kwBtn" type="button">检索</button>
+          </div>
+          <div class="quick-tags" id="quickTags">
+            <button type="button" data-kw="新能源">新能源</button>
+            <button type="button" data-kw="半导体">半导体</button>
+            <button type="button" data-kw="供应链">供应链</button>
+            <button type="button" data-kw="消费电子">消费电子</button>
+            <button type="button" data-kw="跨境贸易">跨境贸易</button>
+          </div>
+          <p class="search-hint" id="searchHint" role="status" aria-live="polite">输入关键词后回车，可直接过滤下方情报资讯列表。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台能力 -->
+  <section id="capability" class="alt" aria-labelledby="capTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Platform Capability</div>
+        <h2 id="capTitle">51情报网网页版能解决哪些情报工作里的老问题</h2>
+        <p>情报工作的难点很少是"找不到信息"，而是信息散落在不同渠道、口径不一、难以比对。51情报网网页版把检索、归类、比对与留痕放到同一个网页工作台里，让团队对同一份情报有一致的阅读体验。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">⌕</span>统一情报检索</h3>
+          <p>基于关键词的跨栏目检索，支持按时间、行业与信息类型缩小范围。网页版把常用检索条件保存在会话中，切换栏目后无需重复填写，适合需要连续翻阅多条情报的分析场景。</p>
+          <div class="meta"><span>关键词检索</span><span>条件记忆</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">◫</span>行业情报看板</h3>
+          <p>按行业板块聚合情报资讯，把政策变化、产能动态、价格波动与竞对动作放进同一视图。看板时间轴以日更粒度呈现，便于在例会前快速形成对行业近期变化的整体印象。</p>
+          <div class="meta"><span>板块聚合</span><span>时间轴</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">✎</span>情报报告解读</h3>
+          <p>报告中的关键结论被拆解成可检索条目，读者可以直接跳到结论所依据的情报原文。网页版阅读器支持目录定位与段落高亮，长报告也能按需阅读，不必从头到尾硬啃。</p>
+          <div class="meta"><span>摘要拆解</span><span>目录定位</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">⤴</span>收藏与留痕</h3>
+          <p>看到有价值的情报可以一键收藏，收藏状态在网页端立即可见。团队协作时，收藏列表成为讨论的起点，避免在聊天记录里反复翻找原始链接，减少信息二次转录造成的偏差。</p>
+          <div class="meta"><span>一键收藏</span><span>状态可见</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">⇄</span>多端一致体验</h3>
+          <p>51情报网网页版采用响应式布局，在办公室大屏、笔记本与移动端之间自适应排布。情报列表、检索框与操作按钮的位置保持一致，通勤路上看完的条目，回到工位可无缝续读。</p>
+          <div class="meta"><span>响应式</span><span>续读友好</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ico" aria-hidden="true">⚑</span>可信信源分级</h3>
+          <p>每条情报标注信源类型与可信度等级，区分官方发布、行业机构与市场传闻。读者可以按信源等级筛选，把有限阅读时间优先分配给确定性更高的内容，降低被噪声带偏的概率。</p>
+          <div class="meta"><span>信源分级</span><span>可筛选</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯列表 + 筛选 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Latest Intelligence</div>
+        <h2 id="newsTitle">今日情报资讯精选</h2>
+        <p>以下情报资讯按板块归类，可点击标签筛选，也可用页面顶部检索框按关键词过滤。每条情报均标注发布时间与情报类型，便于快速判断时效性。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="情报板块筛选">
+        <button type="button" class="on" data-cat="all">全部板块</button>
+        <button type="button" data-cat="新能源">新能源</button>
+        <button type="button" data-cat="半导体">半导体</button>
+        <button type="button" data-cat="供应链">供应链</button>
+        <button type="button" data-cat="消费电子">消费电子</button>
+        <button type="button" data-cat="跨境贸易">跨境贸易</button>
+        <span class="count" id="newsCount" role="status" aria-live="polite">共 6 条情报</span>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+
+        <article class="news" data-cat="新能源" data-title="储能电芯排产周期">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70" alt="光伏组件与储能电芯生产线的行业情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">新能源</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">储能电芯排产周期上移，二线厂商议价空间收窄</a></h3>
+            <p>近期多家电芯企业上调明年一季度排产计划，头部厂商维持满产状态。渠道端反馈，二线厂商在价格谈判中的议价空间明显收窄，交付周期的稳定性成为采购方新的关注重点。</p>
+            <div class="foot">
+              <span>2026-12-03</span><span class="dot"></span><span>行业动态</span>
+              <button class="act like" type="button" data-count="128">赞 <b>128</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="半导体" data-title="先进封装设备交付">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="半导体晶圆与先进封装设备的行业情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">半导体</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">先进封装设备交付周期延长，封测厂加速本地配套</a></h3>
+            <p>受关键设备交付周期延长影响，多家封测企业把配套重心转向本地供应商。情报显示，洁净室改造与配套材料环节的采购节奏提前，短期订单结构出现明显变化。</p>
+            <div class="foot">
+              <span>2026-12-02</span><span class="dot"></span><span>供应链观察</span>
+              <button class="act like" type="button" data-count="96">赞 <b>96</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="供应链" data-title="港口集装箱周转">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=70" alt="港口集装箱码头与货运周转的供应链情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">供应链</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">干线港口集装箱周转效率回升，内陆仓配衔接仍待优化</a></h3>
+            <p>干线港口堆场周转天数下降，船舶在港等待时间缩短。但情报同时提示，部分内陆仓配节点装卸能力不足，货物在衔接段滞留，整体链路效率的短板从海运端转向陆运端。</p>
+            <div class="foot">
+              <span>2026-12-02</span><span class="dot"></span><span>物流情报</span>
+              <button class="act like" type="button" data-count="74">赞 <b>74</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="消费电子" data-title="可穿戴设备渠道库存">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=70" alt="可穿戴设备与消费电子渠道库存的情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">消费电子</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">可穿戴设备渠道库存回落，新品备货节奏趋于保守</a></h3>
+            <p>渠道端库存水位回到相对健康区间，但品牌方对下一轮新品备货的态度偏保守，更看重售罄率而非铺货规模。情报判断，中端价位段的竞争将在明年一季度集中显现。</p>
+            <div class="foot">
+              <span>2026-12-01</span><span class="dot"></span><span>渠道情报</span>
+              <button class="act like" type="button" data-count="63">赞 <b>63</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="跨境贸易" data-title="跨境结算与合规">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=70" alt="跨境贸易结算与合规审查的情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">跨境贸易</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">跨境结算渠道收紧，中小外贸企业合规审查前置</a></h3>
+            <p>多家服务商提高对交易背景材料的审核标准，合规审查环节前移至合同签订阶段。情报建议，涉及多币种结算的外贸企业需提前准备贸易单证，避免资金在途中节点滞留。</p>
+            <div class="foot">
+              <span>2026-12-01</span><span class="dot"></span><span>政策合规</span>
+              <button class="act like" type="button" data-count="58">赞 <b>58</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news" data-cat="半导体" data-title="汽车功率器件需求">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=70" alt="汽车功率器件与车规级芯片需求的情报资讯配图" loading="lazy" width="800" height="450">
+            <span class="tagline">半导体</span>
+          </div>
+          <div class="body">
+            <h3><a href="#news">车规功率器件需求结构变化，中高压产品比重提升</a></h3>
+            <p>整车电气架构升级带动中高压功率器件需求占比提升，低压器件的库存消化速度相对放缓。情报提示，供应商产线切换节奏与客户认证周期之间的错配，是当前主要的交付风险点。</p>
+            <div class="foot">
+              <span>2026-11-30</span><span class="dot"></span><span>需求跟踪</span>
+              <button class="act like" type="button" data-count="81">赞 <b>81</b></button>
+              <button class="act save" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="search-hint" id="emptyHint" role="status" aria-live="polite" style="margin-top:1.2rem"></p>
+    </div>
+  </section>
+
+  <!-- 深度解析 -->
+  <section id="analysis" class="alt" aria-labelledby="anaTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Deep Analysis</div>
+        <h2 id="anaTitle">为什么要在网页端做情报分析</h2>
+        <p>情报分析的价值不在于单条信息本身，而在于把零散线索连成可验证的判断链。51情报网网页版围绕这条判断链组织功能，让检索、比对与结论沉淀发生在同一个界面。</p>
+      </div>
+
+      <div class="analysis">
+        <div class="prose">
+          <p>过去做一份行业情报，往往需要先后打开多个窗口：新闻聚合站、公告平台、价格指数页面，再把这些内容手工搬到表格里做对照。真正消耗时间的不是阅读，而是搬运与对齐口径的过程。</p>
+          <p>51情报网网页版把这套流程压缩到一个页面内。情报条目统一编号、统一时间戳、统一标注信源等级，读者在同一列格里就能比较不同来源对同一事件的描述差异。差异本身也是有价值的情报——它往往提示某个环节存在未被充分披露的变化。</p>
+          <div class="pull">判断一份情报是否值得跟进，看三点：信源等级是否可追溯、时间戳是否足够新、是否能与已有情报形成交叉验证。51情报网网页版的检索与筛选设计，正是围绕这三点展开。</div>
+          <p>在实际使用中，建议把情报阅读分成两层：第一层是快速扫描，用看板和标签筛选确认今天有哪些值得注意的变化；第二层是深读，点开具体条目，结合报告解读追溯结论依据。两层之间的切换不打断阅读节奏，这是网页端相比客户端更灵活的地方。</p>
+          <p>对于需要向管理层汇报的场景，51情报网网页版提供收藏与留痕能力。收藏列表按时间排序，可以直接作为汇报材料的骨架，每一条都有可点击的原始出处，减少了汇报中"这个数据从哪来"的追问成本。</p>
+        </div>
+
+        <ol class="timeline" aria-label="情报处理流程时间轴">
+          <li>
+            <time>STEP 01</time>
+            <strong>关键词检索</strong>
+            <span>用主关键词与行业词组合检索，快速圈定情报范围。</span>
+          </li>
+          <li>
+            <time>STEP 02</time>
+            <strong>板块筛选</strong>
+            <span>按新能源、半导体、供应链等板块收敛结果，避免信息过载。</span>
+          </li>
+          <li>
+            <time>STEP 03</time>
+            <strong>信源核验</strong>
+            <span>对比官方发布、机构报告与市场传闻的口径差异。</span>
+          </li>
+          <li>
+            <time>STEP 04</time>
+            <strong>交叉验证</strong>
+            <span>将新情报与历史条目比对，确认趋势是否延续。</span>
+          </li>
+          <li>
+            <time>STEP 05</time>
+            <strong>收藏留痕</strong>
+            <span>把关键情报加入收藏，形成可追溯的判断依据。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据统计 -->
+  <section aria-labelledby="dataTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">By The Numbers</div>
+        <h2 id="dataTitle">51情报网网页版的运行数据</h2>
+        <p>以下数据反映平台在情报采集、整理与呈现上的持续投入，也是判断情报覆盖广度与更新频率的参考依据。</p>
+      </div>
+      <div class="stat-band">
+        <div class="s"><b>12,600+</b><small>在库情报条目</small></div>
+        <div class="s"><b>68</b><small>行业板块覆盖</small></div>
+        <div class="s"><b>1,240+</b><small>可信信源接入</small></div>
+        <div class="s"><b>3.2 秒</b><small>平均检索响应</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2 id="faqTitle">关于51情报网网页版的常见问题</h2>
+        <p>整理了读者在首次使用网页端时最常提出的疑问，涉及入口、检索、收藏与数据更新等基础议题。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>51情报网网页版需要下载安装客户端吗？</summary>
+          <div class="ans">不需要。51情报网网页版直接在浏览器中运行，打开页面即可检索情报资讯、查看行业情报看板与情报报告解读。网页端的布局会根据屏幕宽度自适应，移动端与桌面端保持一致的栏目结构。</div>
+        </details>
+        <details class="qa">
+          <summary>网页端的情报资讯多久更新一次？</summary>
+          <div class="ans">情报资讯按 24 小时周期更新，重点板块在交易日会提高更新频率。每条情报都带有发布时间戳，读者可据此判断时效性；如需追踪某一关键词的持续变化，可使用检索条件记忆功能。</div>
+        </details>
+        <details class="qa">
+          <summary>如何用关键词快速定位想看的情报？</summary>
+          <div class="ans">在页面顶部的检索框中输入关键词并回车，下方情报资讯列表会即时过滤出匹配条目。也可以点击检索框下方的快捷标签，或在资讯板块的筛选栏中按行业板块收敛结果，两种方式可以叠加使用。</div>
+        </details>
+        <details class="qa">
+          <summary>收藏的情报和点赞记录会保存吗？</summary>
+          <div class="ans">会。收藏与点赞状态在网页端即时切换并保留，方便在后续汇报或讨论时快速找到已标记的情报。收藏列表按时间排序，每条都保留原始出处，便于追溯。</div>
+        </details>
+        <details class="qa">
+          <summary>参考了同一信源的重复内容怎么处理？</summary>
+          <div class="ans">平台会对同一事件的重复描述做合并，保留信源等级较高或时间较早的条目，并在条目内标注其他来源。读者在查看情报时，可以直接比对不同来源的表述差异。</div>
+        </details>
+        <details class="qa">
+          <summary>情报报告解读与原始情报是什么关系？</summary>
+          <div class="ans">报告解读把结论拆解为可检索条目，每个结论都指向其依据的原始情报。这样既能在短时间掌握报告要点，也能在需要时回到原始材料核对细节，避免只读摘要带来的误判。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 CTA -->
+  <section id="subscribe" aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <div class="kicker" style="color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.16em;margin-bottom:.5rem">DAILY DIGEST</div>
+          <h2 id="subTitle">订阅每日情报简报</h2>
+          <p>留下邮箱，每周获得一份 51情报网网页版的情报精选摘要，包含重点板块动态与值得追踪的情报线索，适合例会前快速补齐信息。</p>
+          <form class="sub-form" id="subForm" novalidate>
+            <label class="sr-only" for="email">邮箱地址</label>
+            <input id="email" type="email" placeholder="your@company.com" autocomplete="email" required>
+            <button type="submit">订阅简报</button>
+          </form>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="panel" aria-label="订阅内容说明">
+          <ul>
+            <li>每周一份，不超过 8 条精选情报</li>
+            <li>覆盖新能源、半导体、供应链与跨境贸易</li>
+            <li>每条情报附信源等级与原始出处</li>
+            <li>可随时退订，不影响网页端正常使用</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">51情报网网页版</div>
+        <p>面向商业决策与市场研究的情报分析平台网页端，提供情报资讯查询、行业情报追踪与情报报告解读，浏览器打开即可使用。</p>
+      </div>
+      <div>
+        <h3>平台栏目</h3>
+        <ul>
+          <li><a href="#capability">平台能力</a></li>
+          <li><a href="#news">情报资讯</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门板块</h3>
+        <ul>
+          <li><a href="#news">新能源情报</a></li>
+          <li><a href="#news">半导体情报</a></li>
+          <li><a href="#news">供应链情报</a></li>
+          <li><a href="#news">跨境贸易情报</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li><a href="#top">返回顶部</a></li>
+          <li><a href="#subscribe">订阅简报</a></li>
+          <li><a href="#faq">检索方法说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 51情报网网页版 · 情报资讯内容仅供研究参考</span>
+      <span>响应式网页端 · 适配桌面与移动设备</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "51情报网网页版",
+  "alternateName": "51情报网网页端情报查询入口",
+  "url": "https://www.example.com/",
+  "description": "51情报网网页版是面向商业决策与市场研究的情报分析平台网页端，提供情报资讯查询、行业情报追踪与情报报告解读。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "51情报网网页版"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && navLinks.classList.contains('open')){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var sections = navAnchors.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.length > 1 ? document.querySelector(id) : null;
+  }).filter(Boolean);
+
+  function syncNav(){
+    var pos = window.scrollY + 140;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s; });
+    navAnchors.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+    syncNav();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 情报筛选与关键词检索 ---------- */
+  var filterBar = document.getElementById('filterBar');
+  var newsGrid = document.getElementById('newsGrid');
+  var newsCount = document.getElementById('newsCount');
+  var emptyHint = document.getElementById('emptyHint');
+  var searchHint = document.getElementById('searchHint');
+  var items = Array.prototype.slice.call(newsGrid.querySelectorAll('.news'));
+  var activeCat = 'all';
+  var activeKw = '';
+
+  function applyFilter(){
+    var shown = 0;
+    items.forEach(function(it){
+      var catOk = (activeCat === 'all') || (it.dataset.cat === activeCat);
+      var text = (it.dataset.title + ' ' + it.dataset.cat + ' ' + it.textContent).toLowerCase();
+      var kwOk = !activeKw || text.indexOf(activeKw.toLowerCase()) !== -1;
+      var show = catOk && kwOk;
+      it.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    newsCount.textContent = '共 ' + shown + ' 条情报';
+    emptyHint.textContent = shown === 0
+      ? '当前条件下暂无匹配情报，请尝试更换板块或缩短关键词。'
+      : '';
+  }
+
+  filterBar.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-cat]');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    filterBar.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    applyFilter();
+  });
+
+  var kwInput = document.getElementById('kw');
+  var kwBtn = document.getElementById('kwBtn');
+  var hintTimer = null;
+
+  function doSearch(){
+    activeKw = kwInput.value.trim();
+    applyFilter();
+    if(activeKw){
+      searchHint.textContent = '已按“' + activeKw + '”过滤情报资讯列表。';
+    }else{
+      searchHint.textContent = '已清除关键词，显示当前板块全部情报。';
+    }
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ searchHint.textContent = '输入关键词后回车，可直接过滤下方情报资讯列表。'; }, 4000);
+  }
+
+  kwBtn.addEventListener('click', doSearch);
+  kwInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  kwInput.addEventListener('input', function(){
+    activeKw = kwInput.value.trim();
+    applyFilter();
+  });
+
+  document.getElementById('quickTags').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-kw]');
+    if(!btn) return;
+    kwInput.value = btn.dataset.kw;
+    this.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    doSearch();
+    document.getElementById('news').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  newsGrid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var b = likeBtn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      var liked = likeBtn.classList.toggle('liked');
+      b.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已点赞，感谢反馈' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.act.save');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    }
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!ok){
+      formMsg.style.color = '#c02a45';
+      formMsg.textContent = '请输入有效的邮箱地址，例如 name@company.com。';
+      return;
+    }
+    formMsg.style.color = '#2c7a4b';
+    formMsg.textContent = '订阅成功，下一期情报简报将发送至 ' + email + '。';
+    showToast('订阅成功，已登记邮箱');
+    subForm.reset();
+  });
+
+  /* ---------- 初始化 ---------- */
+  applyFilter();
+  onScroll();
+})();
+</script>
+</body>
+</html>
